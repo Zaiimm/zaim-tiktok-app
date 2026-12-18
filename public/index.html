@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZAIM — TikTok creator tools</title>
+  <meta name="description" content="Review your TikTok account and prepare creator-owned videos for posting with ZAIM.">
+  <style>
+    :root{font:16px/1.55 system-ui,sans-serif;color:#17202a;background:#f5f7fa}*{box-sizing:border-box}body{max-width:850px;margin:0 auto;padding:28px 18px}header,section{background:white;border:1px solid #dfe4ea;border-radius:14px;padding:22px;margin:16px 0}h1,h2{line-height:1.2}button,.button{display:inline-block;background:#e84469;color:white;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}button:disabled{opacity:.55;cursor:wait}input,textarea,select{display:block;width:100%;margin:6px 0 16px;padding:10px;border:1px solid #bbc4cf;border-radius:7px;font:inherit}label{font-weight:600}small,.muted{color:#586574}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:190px}#status{white-space:pre-wrap}.video{padding:12px 0;border-bottom:1px solid #e5e8eb}footer{padding:18px;color:#586574}footer a{color:#0759c7;margin-right:14px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ZAIM</h1>
+    <p>Review your TikTok account and prepare creator-owned videos for posting. Video editing happens on your computer; the selected final video is sent to TikTok only when you confirm a post.</p>
+    <a class="button" id="connect" href="/auth/tiktok">Connect TikTok</a>
+    <button id="disconnect" hidden>Disconnect</button>
+    <p id="status" role="status" aria-live="polite">Not connected</p>
+  </header>
+
+  <section id="account" hidden>
+    <h2>Connected account</h2>
+    <div id="profile"></div>
+    <button id="refresh">Load account videos</button>
+    <div id="videos"></div>
+  </section>
+
+  <section id="publisher" hidden>
+    <h2>Publish a video</h2>
+    <p class="muted">Review the account, caption, visibility, and interaction settings before posting. TikTok may restrict posts while an app is unaudited.</p>
+    <form id="post-form">
+      <label for="video">MP4 video</label>
+      <input id="video" name="video" type="file" accept="video/mp4,.mp4" required>
+      <label for="caption">Caption</label>
+      <textarea id="caption" name="caption" maxlength="2200" rows="4" required></textarea>
+      <label for="privacy">Who can watch</label>
+      <select id="privacy" name="privacy_level" required></select>
+      <div class="row">
+        <label><input type="checkbox" name="disable_comment"> Disable comments</label>
+        <label><input type="checkbox" name="disable_duet"> Disable Duet</label>
+        <label><input type="checkbox" name="disable_stitch"> Disable Stitch</label>
+      </div>
+      <button id="publish" type="submit">Review and publish</button>
+    </form>
+  </section>
+
+  <footer>
+    <a href="/terms.html">Terms of Service</a>
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="mailto:ramezzekak@outlook.com">Contact</a>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
