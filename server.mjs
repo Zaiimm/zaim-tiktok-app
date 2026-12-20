@@ -79,7 +79,7 @@ app.get("/auth/tiktok", (_req, res, next) => {
   } catch (error) { next(error); }
 });
 
-app.get("/auth/tiktok/callback", async (req, res, next) => {
+app.get(["/auth/callback", "/auth/tiktok/callback"], async (req, res, next) => {
   try {
     requireConfig();
     const { code, state, error, error_description: errorDescription } = req.query;
